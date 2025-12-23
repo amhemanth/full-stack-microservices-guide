@@ -1,0 +1,42 @@
+# Build Results
+[Bb]in/
+[Oo]bj/
+dist/
+build/
+TestResults/
+coverage/
+
+# IDEs
+.vscode/
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.sln.docstates
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+.angular/
+
+# .NET
+project.lock.json
+.DS_Store
+Thumbs.db
+*.generated.cs
+
+# Secrets
+secrets.json
+appsettings.Development.json
+.env
+
+# Labs
+labs/**/bin/
+labs/**/obj/
+labs/**/node_modules/
+
