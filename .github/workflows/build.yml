@@ -1,0 +1,45 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-dotnet:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+        
+    - name: Restore Dependencies (Lab 08)
+      run: dotnet restore labs/lab-08-algorithms-and-data-structures/starter/Algorithms.sln
+      
+    - name: Build (Lab 08)
+      run: dotnet build --no-restore labs/lab-08-algorithms-and-data-structures/starter/Algorithms.sln
+      
+    - name: Test (Lab 08)
+      run: dotnet test --no-build --verbosity normal labs/lab-08-algorithms-and-data-structures/starter/Algorithms.sln
+
+    - name: Restore Dependencies (Lab 56 Capstone)
+      run: dotnet restore labs/lab-56-capstone-setup/starter/TechGear.sln
+      
+    - name: Build (Lab 56 Capstone)
+      run: dotnet build --no-restore labs/lab-56-capstone-setup/starter/TechGear.sln
+      
+    - name: Test (Lab 56 Capstone)
+      run: dotnet test --no-build --verbosity normal labs/lab-56-capstone-setup/starter/TechGear.sln
+
+  lint-markdown:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Markdown Lint
+      uses: DavidAnson/markdownlint-cli2-action@v1
+      with:
+        globs: '**/*.md'

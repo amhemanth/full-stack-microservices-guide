@@ -1,0 +1,42 @@
+name: DevSecOps Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    # 1. Dependency Scanning (SCA)
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+        
+    - name: Restore Dependencies
+      run: dotnet restore labs/lab-56-capstone-setup/starter/TechGear.sln
+
+    - name: Check for Vulnerable Packages
+      run: dotnet list labs/lab-56-capstone-setup/starter/TechGear.sln package --vulnerable --include-transitive
+      continue-on-error: true # Don't fail yet, just report
+
+    # 2. Static Application Security Testing (SAST)
+    # Using Microsoft's DevSkim as an example
+    - name: Run DevSkim SAST
+      uses: microsoft/DevSkim-Action@v1
+      with:
+        directory-to-scan: labs/lab-56-capstone-setup/starter/src
+        
+    # 3. Secret Scanning (TruffleHog)
+    - name: TruffleHog OSS
+      uses: trufflesecurity/trufflehog@main
+      with:
+        path: ./
+        base: ${{ github.event.repository.default_branch }}
+        head: HEAD
+        extra_args: --debug --only-verified

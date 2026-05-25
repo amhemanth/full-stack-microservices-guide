@@ -1,0 +1,9 @@
+title: WebApplication Developer GuideBook
+description: From Zero to Production: Build, Deploy, and Scale Modern Web Applications
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-relative-links
+markdown: kramdown
+kramdown:
+  input: GFM

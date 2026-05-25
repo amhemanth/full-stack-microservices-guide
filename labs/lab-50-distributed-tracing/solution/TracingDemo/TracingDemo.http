@@ -1,0 +1,6 @@
+@TracingDemo_HostAddress = http://localhost:5055
+
+GET {{TracingDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

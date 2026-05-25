@@ -1,0 +1,29 @@
+name: .NET Build
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: 8.0.x
+        
+    - name: Restore dependencies
+      run: |
+        # Find all .csproj files in the labs directory and restore them
+        find labs -name "*.csproj" -print0 | xargs -0 -I {} dotnet restore "{}"
+
+    - name: Build
+      run: |
+        # Find all .csproj files in the labs directory and build them
+        find labs -name "*.csproj" -print0 | xargs -0 -I {} dotnet build --no-restore "{}"

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hello World Frontend (Solution)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, Arial; margin: 2rem; }
+    .card { max-width: 720px; margin: auto; padding: 1.5rem; border: 1px solid #ddd; border-radius: 8px; }
+    h1 { margin-top: 0; }
+    input { padding: 0.5rem; font-size: 1rem; }
+    button { padding: 0.5rem 1rem; margin-left: 0.5rem; }
+    pre { background: #f7f7f7; padding: 1rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello World App (Solution)</h1>
+    <p>Calls the API at <code>http://localhost:5000</code> and measures response time.</p>
+    <div>
+      <input id="name" placeholder="Enter your name" />
+      <button onclick="getGreeting()">Get Greeting</button>
+      <button onclick="getPersonalized()">Get Personalized Greeting</button>
+      <button onclick="health()">Health</button>
+      <button onclick="errorEndpoint()">Simulate Error</button>
+    </div>
+    <h3>Response</h3>
+    <pre id="out">No response yet.</pre>
+    <p id="timing"></p>
+  </div>
+
+  <script>
+    const api = 'http://localhost:5000';
+    async function timedFetch(url){
+      const start = performance.now();
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const ms = Math.round(performance.now() - start);
+        timing.textContent = `Request took ${ms}ms`;
+        return data;
+      } catch (e) {
+        const ms = Math.round(performance.now() - start);
+        timing.textContent = `Request failed after ${ms}ms`;
+        throw e;
+      }
+    }
+    async function getGreeting(){
+      try {
+        const data = await timedFetch(`${api}/api/greeting`);
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch(e){ out.textContent = '❌ Error fetching greeting'; }
+    }
+    async function getPersonalized(){
+      const name = document.getElementById('name').value || 'World';
+      try {
+        const data = await timedFetch(`${api}/api/greeting/${encodeURIComponent(name)}`);
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch(e){ out.textContent = '❌ Error fetching personalized greeting'; }
+    }
+    async function health(){
+      try {
+        const data = await timedFetch(`${api}/health`);
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch(e){ out.textContent = '❌ Error fetching health'; }
+    }
+    async function errorEndpoint(){
+      try {
+        const data = await timedFetch(`${api}/api/error`);
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch(e){ out.textContent = '❌ Expected error from /api/error'; }
+    }
+  </script>
+</body>
+</html>

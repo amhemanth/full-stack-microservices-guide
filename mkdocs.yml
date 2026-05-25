@@ -1,0 +1,49 @@
+site_name: WebApp Developer GuideBook
+site_description: A comprehensive full-stack curriculum.
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - toc.integrate
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:materialx.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# nav:
+#   - Home: README.md
+#   - Structure: BOOK-STRUCTURE.md
+#   - 'Part 1: Foundations':
+#     - 'Ch 01: Environment': chapters/part-01-foundations/ch01-environment-setup.md
+#     - 'Ch 02: Web Fundamentals': chapters/part-01-foundations/ch02-web-fundamentals.md
+#     # (Note: In a real deployment, you would list all 70 chapters here for the sidebar)

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hello World Frontend</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, Arial; margin: 2rem; }
+    .card { max-width: 640px; margin: auto; padding: 1.5rem; border: 1px solid #ddd; border-radius: 8px; }
+    h1 { margin-top: 0; }
+    input { padding: 0.5rem; font-size: 1rem; }
+    button { padding: 0.5rem 1rem; margin-left: 0.5rem; }
+    pre { background: #f7f7f7; padding: 1rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello World App</h1>
+    <p>Calls the API at <code>http://localhost:5000</code>.</p>
+    <div>
+      <input id="name" placeholder="Enter your name" />
+      <button onclick="getGreeting()">Get Greeting</button>
+      <button onclick="getPersonalized()">Get Personalized Greeting</button>
+      <button onclick="health()">Health</button>
+    </div>
+    <h3>Response</h3>
+    <pre id="out">No response yet.</pre>
+  </div>
+
+  <script>
+    const api = 'http://localhost:5000';
+    async function getGreeting(){
+      const res = await fetch(`${api}/api/greeting`);
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    async function getPersonalized(){
+      const name = document.getElementById('name').value || 'World';
+      const res = await fetch(`${api}/api/greeting/${encodeURIComponent(name)}`);
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    async function health(){
+      const res = await fetch(`${api}/health`);
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

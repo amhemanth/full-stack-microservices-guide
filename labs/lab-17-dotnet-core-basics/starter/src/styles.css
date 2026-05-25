@@ -1,0 +1,77 @@
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #1d1d1d;
+  background-color: #f6f8fb;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f8fb;
+}
+
+main.shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(18, 38, 63, 0.08);
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.card.highlight {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(18, 38, 63, 0.16);
+  border-color: #3182ce;
+}
+
+button.primary {
+  background-color: #2563eb;
+  border: none;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button.primary:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.badge.low {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge.healthy {
+  background: #dcfce7;
+  color: #15803d;
+}

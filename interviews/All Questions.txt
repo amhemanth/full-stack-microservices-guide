@@ -1,0 +1,362 @@
+All Questions 
+1. All Diff B/W .NET Framework and .NET Core 
+2. How Dose tow microservices communicate  with each other 
+3. Value type and Reference type 
+4. What is the service Bus How do you integrate them in the application 
+5. we have four components in 2 modules we need to load components 3 on the starting application how do we do it 
+
+
+1. Design Patterns 
+2. OOPS & Principles with examples 
+3. SOLID Principles
+4. Domine Driven Architecture 
+5. SQL , Query Optimizing what are the techniques 
+6. SSO and OAuth what is the difference and what are they 
+7. Cloud and server less 
+8. EF Core 
+9. Query LINQ, how to optimize 
+10. How multiple requests are handled and where dose the control exist 
+11. How dose rollback happens 
+12. when two api's are talking if there is a distrabance how do you handle that 
+13. what are tasks in c#
+14. how will you make the system to execute query in DB then in memory 
+15. what is redis ? 
+16. Cache mechanism how did you implement it 
+17. sync vs Await 
+18. syncrounious ? 
+19. Concurrent vs parallel 
+20. .NET Principals 
+21. Different architectures in .net or web development 
+22. CQRS 
+23. Different flows 
+24. microservices and its uses what are the benifites 
+25. how data is passed in async and await 
+26. where dose the control stop 
+27. what are middleware and who they are used and why they are needed 
+28. what is linq, with example
+29. how to optimize a query 
+30. project work with what did you do 
+31. Dependency vs inversion of control
+32. diff b/w IEnumarable and IQuarable 
+33. What is cloud
+34. diff b/w IAAS, PAAs, SAAS with example services 
+35. what is serverless and how do you implement it 
+36. what is value type and reference type 
+37. is string a reference type 
+	Example
+38. Demostarte a function with Async and await 
+
+
+1. SOLID Principals 
+2. Clean Architecture 
+3. Angular life cycle 
+4. How to optimize tables / Query 
+5. Authentication and Authoriztion how did you implement 
+6. User Login Flow 
+7. CI/CD pipelines what are they how to work with them what do they do 
+8. Session management 
+9. team Structure in your project 
+10. roles and responsibility 
+11. Story points calculation 
+12. stake holders 
+13. Integrations 
+14. Repository Patterns 
+
+Round 2: 
+1. Write a program to reverse words in string 
+2. program to remove repeted char in string 
+3. store procedures, triggers, functions, in DB (sql)
+4. Deligates 
+5. solid principals 
+6. Design patterns 
+7. Assembler?  what is the code 
+8. dll and exe is assembler? 
+9. managed code vs unmanaged code 
+10. Concurrency and how it is handled 
+11. LINQ vs EF core what do you choose?  which is better  
+12. code first approach are db first approach which is better 
+13. data access techniques from DB and what are the better ways to do it 
+14. What is singleton 
+15. what is singleton vs scoped and transient 
+16. Different types of assembly
+17. how do you optimize the sql query performance 
+18. production is facing a latency issue how do you fix it 
+19. SPA what is it how it is used 
+20 lazy loading? 
+21. Angular life cycle 
+22. what is microservice and micro frontend 
+23. how do you handle a new requirments 
+
+Round 3: 
+1. How do you handle a new project [Requirements]
+2. walk through SDLC
+3. what is the complex feature that you have implemented and why do you feel it is complex 
+4. what are your contributions to project 
+5. how do you bunch the response for modifications without for loop 
+ex: updates for address and comments should not use for loop, but data should be saved in DB
+6. what are azure functions/services used in project 
+7. what are other things you did apart form project.
+
+
+. .Net SDK vs .NET Runtime VS ASP.NET Core Runtime 
+2. Async vs Await, Task, Concurrency 
+3. Extension Methods 
+4. Diff b/w csproj and sqlproj 
+5. Diff b/w .NET Framework and .NET Core
+6. Explore Kestral Server and Understand link b/w IIS express? 
+7. Flow when we execute a .cs file?
+8. Difference b/w .exe and .dll file 
+9. what is functionality of nuget.
+10. What is DLL Hell 
+11. what is COM 
+12. Understand OOPS concepts better 
+
+C# Launguage Fundamentals 
+1. Collections in C# (List, Stack, Queue)
+2. Generics Vs Generic Collections 
+3. LINQ
+4. OOPS with project examples (like Auth or DB) 
+5. Namespaces. 
+6. Reference types and value types 
+7. Delegates, Events and Lambdas 
+8. Asynchronous programming 
+9. Exception Handling (is there any other exception handling other than try catch)
+10. Reflections
+11. Garbage Collections 
+12. Dependency Injection 
+13. IOC inversion of control 
+14. Solid Principals
+15. Design principals 
+
+c#/.NET: 
+1. What is delegates & events 
+2. Garbage Collector 
+3. Data Binding & Address Binding [Types]
+4. Reference Types
+5. What is collections 
+
+Angular : 
+1. Interpolation 
+2. Data Binding 
+3. Scope 
+
+
+Azure: 
+1. Container in Docker & Kubernetes 
+2. Difference b/w Docker and Kubernetes 
+3. Difference b/w Normal Deployment and Kubernetes 
+4. Network Traffic in Azure 
+
+Programming question 
+String as input and cout the individual characters 
+Ex: Hemanth 
+
+Interview Questions 27-11-2025
+
+
+**.NET / C# / Backend**
+
+1. OOP \& Core Concepts
+2. Explain the principles of OOP.
+3. What is the difference between abstraction and encapsulation?
+4. Explain runtime polymorphism with an example.
+5. What are the SOLID principles?
+6. Explain the Dependency Inversion Principle.
+7. Compare IEnumerable, List, and generic collections — which provides more features?
+8. Explain async vs await vs threads.
+9. How do extension methods work? Write an extension method for DateTime that returns only the year.
+10. Explain the output of the following code snippets (Program 1 \& Program 2).
+
+Program 1: 
+
+public class A
+
+{
+
+&nbsp;   public void Foo(int x) => Console.WriteLine("A: Foo(int)");
+
+}
+
+public class B : A
+
+{
+
+&nbsp;   public void Foo(double x) => Console.WriteLine("B: Foo(double)");
+
+}
+
+public static class Program
+
+{
+
+&nbsp;   public static void Main()
+
+&nbsp;   {
+
+&nbsp;       B b = new B();
+
+&nbsp;       b.Foo(5);
+
+&nbsp;   }
+
+} 
+
+
+
+
+
+Program 2: 
+
+class A
+
+{
+
+&nbsp;   public virtual void Show() { Console.WriteLine("A.Show"); }
+
+}
+
+
+
+class B : A
+
+{
+
+&nbsp;   public override void Show() { Console.WriteLine("B.Show"); }
+
+}
+
+
+
+class C : B
+
+{
+
+&nbsp;   public new void Show() { Console.WriteLine("C.Show"); }
+
+}
+
+
+
+class Program
+
+{
+
+&nbsp;   static void Main()
+
+&nbsp;   {
+
+&nbsp;       A obj = new C();
+
+&nbsp;       obj.Show();
+
+&nbsp;   }
+
+}
+
+
+**API, Middleware \& Backend Flow**
+
+
+
+1. What is the general structure of API routing?
+2. Explain middleware and how middleware pipelines are structured in .NET.
+3. How do you send data from the controller to the database and get the response back?
+4. Where does API validation occur?
+5. Explain the complete data flow from API → Database → API → UI.
+6. How is logging implemented in the backend?
+7. How do you handle API calls when multiple simultaneous requests are made?
+8. How are role-based authorization and token-based authentication implemented?
+9. How are authentication tokens and refresh tokens configured?
+10. Where do you configure entities and relationships (EF Core) to create database tables?
+
+
+
+**Angular / Frontend**
+
+1. What are RxJS subscriptions, and how do they work?
+2. Explain the concept of the Angular Store (NgRx / Service-based store).
+3. How is data shared between Angular components (parent → child, child → parent, sibling communication)?
+4. How do you send data to multiple child components?
+5. Where is authorization handled in Angular?
+6. How are global errors handled in Angular?
+7. How do you check the API response time and UI load time in Angular?
+8. How do you reduce the load time when rendering or fetching 10,000+ records from an API?
+9. How is data sent to child components? for multiple child components 
+
+
+
+**Azure Cloud Services**
+
+
+
+1. Which Azure services have you used? (SignalR, Service Bus, Message Queues, Functions, etc.)
+2. How do you implement AI/ML features using Azure services?
+3. DevOps \& CI/CD
+4. How do you troubleshoot and fix errors in a DevOps pipeline?
+5. How do you debug errors in production?
+6. How do you measure API load time and application response time (backend + frontend)?
+7. General / Project / Experience
+8. Explain your project end-to-end.
+9. What challenges have you faced, and how did you resolve them?
+10. How is authentication implemented using tokens? (merged with .NET section but kept for general questioning)
+11. what do you use for notifications SignalR or Polling? 
+
+
+
+✅ Reorganized Index (Clean \& Numbered)
+
+
+
+.NET
+
+
+
+1. OOP concepts
+2. Abstraction vs encapsulation
+3. Runtime polymorphism
+4. SOLID principles
+5. Dependency inversion
+6. IEnumerable vs List vs generics
+7. Async vs await vs threads
+8. Extension method for DateTime
+9. Code output (Program 1 \& Program 2)
+10. API route structure
+11. Middleware structure
+12. Data flow (Controller ↔ Database)
+13. API validation flow
+14. API → DB → UI end-to-end flow
+15. Logging implementation
+16. Handling multiple concurrent API calls
+17. Role-based authorization
+18. Token + Refresh token configuration
+19. EF Core entity \& relationship configuration
+
+
+
+Angular
+
+
+
+1. Subscriptions
+2. Store concept (NgRx/service state)
+3. Data sharing between Angular components
+4. Multiple child component communication
+5. Authorization handling in Angular
+6. Global error handling
+7. Measuring load time \& response time
+8. Performance optimization for large datasets
+
+
+
+Azure / DevOps / General
+
+
+
+1. Azure services used (SignalR, Service Bus, Functions…)
+2. AI/ML using Azure
+3. Troubleshooting CI/CD pipeline
+4. Debugging prod issues
+5. Measuring API/UI load performance
+6. Project explanation
+7. Challenges faced
+8. Token-based authentication

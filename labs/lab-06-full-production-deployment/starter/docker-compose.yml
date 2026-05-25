@@ -1,0 +1,24 @@
+# Starter docker-compose.yml for Lab 06
+
+version: '3.8'
+services:
+  api:
+    image: mcr.microsoft.com/dotnet/aspnet:8.0
+    volumes:
+      - ./publish:/app
+    working_dir: /app
+    command: ["dotnet", "KestrelDemo.dll"]
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+  nginx:
+    image: nginx:latest
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./angular-dist:/usr/share/nginx/html
+      - /etc/letsencrypt:/etc/letsencrypt
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - api
